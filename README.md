@@ -1,29 +1,123 @@
-# MiniVision:Embedded Vision AI (basic learning project)
-Day-1, 28 November, 2026
-## Objective
--- Understand camera acquisition, image representation and memory optimization for resource-constrained vision systems.
+# MiniVision
 
-## Accomplishments:
-* Configured Python virtual environment.
-* Installed OpenCV and NumPy.
-* Implemented live camera acquisition.
-* Converted color images to grayscale.
-* Experimented with multiple image resolutions.
-* Measured raw image memory requirements.
+MiniVision is my personal learning project to explore Embedded Vision AI
+and Edge AI.
 
-## Experimental 
-### Experimental Results
+My goal is to build a lightweight computer vision system that can run
+offline on low-power devices with limited memory and processing power.
 
-| Image | Memory (bytes) |
+Currently, I am using my laptop and built-in webcam for development
+and testing. Later, I plan to implement it on embedded hardware.
+
+## Technologies
+
+- Python
+- OpenCV
+- NumPy
+- Git and GitHub
+
+## Daily Progress
+
+### Day 1 - Camera and Image Memory
+
+- Captured live video using my laptop webcam.
+- Converted color images into grayscale.
+- Resized images into different resolutions.
+- Compared image memory at different resolutions.
+
+#### Results
+
+| Image | Memory |
 |---|---:|
-| Original | 921600 |
-| Grayscale | 307200 |
-| 224 × 224 | 50176 |
-| 128 × 128 | 16384 |
-| 96 × 96 | 9216 |
-| 64 × 64 | 4096 |
-| 32 × 32 | 1024 |
+| Original (640 x 480) | 900 KiB |
+| Grayscale | 300 KiB |
+| 224 x 224 | 49 KiB |
+| 128 x 128 | 16 KiB |
+| 96 x 96 | 9 KiB |
+| 64 x 64 | 4 KiB |
+| 32 x 32 | 1 KiB |
 
-## Key Finding
+I learned how grayscale conversion and resizing can reduce
+image memory. A 96 x 96 grayscale image requires 99% less
+pixel memory than the original color image.
 
-Reducing a 640 × 480 original color image to a 96 × 96 grayscale image reduces raw image memory consumption by **99%**.
+### Day 2 - Performance and Optimization
+
+- Learned about latency, FPS and performance measurement.
+- Created an automated benchmarking program.
+- Measured preprocessing time at different resolutions.
+- Compared two different preprocessing pipelines.
+- Checked pixel differences between both pipelines.
+
+#### Preprocessing Results
+
+| Resolution | Average Latency |
+|---|---:|
+| 224 x 224 | 1.7179 ms |
+| 128 x 128 | 1.2274 ms |
+| 96 x 96 | 1.2341 ms |
+| 64 x 64 | 1.2167 ms |
+| 32 x 32 | 0.3846 ms |
+
+#### Pipeline Comparison (96 x 96)
+
+- Pipeline A: Grayscale -> Resize
+- Pipeline B: Resize -> Grayscale
+
+| Metric | Pipeline A | Pipeline B |
+|---|---:|---:|
+| Average latency | 1.2661 ms | 1.2177 ms |
+| Intermediate buffer | 300 KiB | 27 KiB |
+| Output memory | 9 KiB | 9 KiB |
+
+Pipeline B reduced intermediate image buffer size by 91%.
+
+Both output images were almost identical for the tested image.
+The maximum pixel difference was only 1.
+
+I learned that reducing image memory does not always reduce
+processing time by the same amount. Performance should be
+measured instead of assumed.
+
+## Project Files
+
+| File | Purpose |
+|---|---|
+| camera.py | Live camera capture |
+| optimization.py | Image memory comparison |
+| benchmark.py | Basic performance measurement |
+| vision_benchmark.py | Image preprocessing benchmark |
+| pipeline_comparison.py | Compare preprocessing pipelines |
+| quality_comparison.py | Compare pixel differences |
+
+## How to Run
+
+Install the required libraries:
+
+    pip install -r requirements.txt
+
+Run the camera:
+
+    python camera.py
+
+## Current Limitations
+
+- All experiments are performed on my laptop.
+- Memory results represent image buffers, not total RAM usage.
+- Actual embedded performance, power consumption and AI
+  recognition accuracy are not tested yet.
+
+## Future Plans
+
+- Learn image processing and numerical precision.
+- Build a lightweight object recognition model.
+- Optimize the model for limited memory and processing power.
+- Run inference completely offline.
+- Deploy and test on embedded hardware.
+
+## Project Status
+
+Currently learning and developing.
+
+This repository will be updated as I continue working
+on the project.
