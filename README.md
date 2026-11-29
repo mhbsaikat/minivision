@@ -79,7 +79,43 @@ I learned that reducing image memory does not always reduce
 processing time by the same amount. Performance should be
 measured instead of assumed.
 
-## Project Files
+
+### Day 3 - Image Representation and Numerical Precision
+
+- Learned how images are stored as numerical arrays.
+- Explored pixels, channels and NumPy image properties.
+- Compared memory usage of different data types.
+- Learned pixel normalization.
+- Tested image recovery using float16 and float32.
+
+#### Data Type Comparison (96 x 96 Grayscale)
+
+| Data Type | Memory |
+|---|---:|
+| uint8 | 9 KiB |
+| uint16 | 18 KiB |
+| float16 | 18 KiB |
+| float32 | 36 KiB |
+| float64 | 72 KiB |
+
+#### Pixel Recovery Results
+
+| Method | Tested Values | Errors |
+|---|---:|---:|
+| Float32 with truncation | 256 | 0 |
+| Float32 with rounding | 256 | 0 |
+| Float16 with rounding | 256 | 0 |
+
+Float16 used 50% less memory than float32 and recovered
+all original pixel values in this experiment.
+
+I learned that data type selection affects memory usage
+and numerical precision. I also learned the difference
+between data type conversion and normalization.
+
+
+
+## Files Details
 
 | File | Purpose |
 |---|---|
@@ -89,6 +125,10 @@ measured instead of assumed.
 | vision_benchmark.py | Image preprocessing benchmark |
 | pipeline_comparison.py | Compare preprocessing pipelines |
 | quality_comparison.py | Compare pixel differences |
+| image_representation.py | Explore image properties |
+| dtype_comparison.py | Compare data type memory usage |
+| normalization.py | Explore pixel normalization |
+| precision_comparison.py | Test numerical precision and pixel recovery |
 
 ## How to Run
 
