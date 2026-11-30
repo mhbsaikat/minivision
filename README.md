@@ -115,6 +115,39 @@ between data type conversion and normalization.
 
 
 
+### Day 4 - Image Cropping and ROI Optimization
+
+- Learned image coordinates, cropping and Region of Interest (ROI).
+- Explored NumPy slicing, views and copies.
+- Learned aspect ratio and image distortion.
+- Implemented direct resize, center crop and letterbox resizing.
+- Compared preprocessing performance using three benchmark sessions.
+
+#### Resizing Strategy Comparison
+
+| Method | Preserves Proportions | Preserves Full Scene |
+|---|---|---|
+| Direct Resize | No | Yes |
+| Center Crop | Yes | No |
+| Letterbox | Yes | Yes |
+
+#### Benchmark Results (96 x 96 Grayscale)
+
+| Method | Mean Latency | Estimated FPS | Memory |
+|---|---:|---:|---:|
+| Direct Resize | 1.1099 ms | 901 | 9 KiB |
+| Center Crop | 0.4975 ms | 2010 | 9 KiB |
+| Letterbox | 1.1985 ms | 834 | 9 KiB |
+
+Each method was tested 300 times across three sessions with different execution orders.
+
+Center cropping reduced preprocessing latency by approximately 55% compared to direct resizing.
+
+I learned that different preprocessing methods can have different processing costs even when their output size and memory usage are the same.
+
+These results were measured on a laptop. Embedded performance and recognition accuracy are not tested yet.
+
+
 ## Files Details
 
 | File | Purpose |
@@ -129,6 +162,10 @@ between data type conversion and normalization.
 | dtype_comparison.py | Compare data type memory usage |
 | normalization.py | Explore pixel normalization |
 | precision_comparison.py | Test numerical precision and pixel recovery |
+| image_cropping.py | Explore image cropping and ROI |
+| aspect_ratio.py | Explore aspect ratio and distortion |
+| resize_strategies.py | Compare image resizing methods |
+| roi_benchmark.py | Benchmark ROI and resizing performance |
 
 ## How to Run
 
