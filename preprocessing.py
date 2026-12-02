@@ -57,5 +57,43 @@ def letterbox_resize(frame, size=(96, 96)):
     return letterboxed_frame
 
 
+def convert_color(frame, grayscale = True):
+    if grayscale:
+        return cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+
+    return frame
+
+def convert_datatype(frame, dtype = "uint8"):
+    return frame.astype(dtype)
+
+def normalize_image(frame,normalize = False):
+    if not normalize:
+        return frame
+    elif frame.dtype in ("float16", "float32"):
+        return frame/frame.dtype.type(255)
+    else:
+        raise ValueError(
+            "Normalization requires float16 or float32"
+        )
+
+
+
+def preprocess(frame, size=(96,96), strategy="center_crop", grayscale=True, dtype="uint8",normalize=False):
+    strategies = {
+        "direct_resize": direct_resize, 
+        "center_crop": crop_center,
+        "letterbox": letterbox_resize
+    }
+
+    if strategy not in strategies:
+        raise ValueError("Invalid resizing strategy")
+
+    resized = strategies[strategy](frame, size=size)
+
+    colored = convert_color(resized, grayscale)
+    datatype_converted = convert_datatype(colored, dtype=dtype)
+    output = normalize_image(datatype_converted, normalize=normalize)
+
+    return output
         
     

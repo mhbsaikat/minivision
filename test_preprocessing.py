@@ -1,4 +1,4 @@
-from preprocessing import (direct_resize, crop_center, letterbox_resize)
+from preprocessing import (direct_resize, crop_center, letterbox_resize, preprocess)
 import cv2
 import numpy as np
 
@@ -8,6 +8,16 @@ if not success:
     print("Failed to capture image")
     exit()
 camera.release()
+
+
+output = preprocess(frame)
+
+print("\nUnified preprocessing test")
+print("Shape:", output.shape)
+print("Data type:", output.dtype)
+print("Memory:", output.nbytes)
+
+
 
 
 landscape = frame
