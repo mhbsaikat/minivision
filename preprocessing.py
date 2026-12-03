@@ -1,5 +1,5 @@
 import cv2
-
+import numpy as np
 
 def direct_resize(frame, size=(96, 96)):
     return cv2.resize(frame, size, interpolation = cv2.INTER_AREA)
@@ -79,16 +79,54 @@ def normalize_image(frame,normalize = False):
 
 
 def preprocess(frame, size=(96,96), strategy="center_crop", grayscale=True, dtype="uint8",normalize=False):
+    # Resolution validation part
+    if not isinstance(size, tuple) or len(size) != 2:
+        raise ValueError("Size must be a tuple of (width, height)")
+
+    width, height = size
+
+    if type(width) is not int or type(height) is not int:
+        raise ValueError("Width and height must be integers")
+
+    if width <= 0 or height <= 0:
+        raise ValueError("Width and height must be positive")
+    
+    # data type and configuration validation part
+    if dtype not in ("uint8", "float16", "float32"):
+        raise ValueError("Unsupported data type")
+
+    if type(grayscale) is not bool:
+        raise ValueError("Grayscale must be a Boolean")
+
+    if type(normalize) is not bool:
+        raise ValueError("Normalize must be a Boolean")
+
+    if normalize and dtype == "uint8":
+        raise ValueError("Normalization requires float16 or float32")
+    
     strategies = {
         "direct_resize": direct_resize, 
         "center_crop": crop_center,
         "letterbox": letterbox_resize
     }
-
-    if strategy not in strategies:
+    if not isinstance(strategy, str) or strategy not in strategies:
         raise ValueError("Invalid resizing strategy")
-
+    
     resized = strategies[strategy](frame, size=size)
+    
+    if not isinstance(frame, np.ndarray):
+        raise ValueError("Input must be a NumPy array")
+
+    if frame.size == 0:
+        raise ValueError("Input image is empty")
+
+    if frame.ndim != 3 or frame.shape[2] != 3:
+        raise ValueError("Input must be a BGR image")
+
+    if frame.dtype != np.uint8:
+        raise ValueError("Input image must have uint8 data type")
+
+
 
     colored = convert_color(resized, grayscale)
     datatype_converted = convert_datatype(colored, dtype=dtype)
